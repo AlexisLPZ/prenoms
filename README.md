@@ -1,6 +1,9 @@
 # Prénoms en France
 
-Petit site statique pour visualiser le nombre de naissances par prénom en France, de 1900 à aujourd'hui.
+Petit site statique pour explorer les prénoms donnés en France, de 1900 à aujourd'hui :
+
+- **Évolution d'un prénom** (`/evolution/?p=LÉO&s=m`) : naissances par année, Féminin, Masculin ou les deux.
+- **Top 10 par année** (`/top/?a=1985`) : les prénoms les plus donnés une année, chez les filles et chez les garçons.
 
 Site : https://alexislpz.github.io/prenoms/
 
@@ -26,10 +29,13 @@ npm run build      # build de production dans dist/
 
 ## Organisation
 
-- `scripts/prepare-data.ts` : transforme le CSV en JSON (`public/data/index.json` pour la recherche, un fichier par première lettre pour les séries).
+- `index.html`, `evolution/index.html`, `top/index.html` : les trois pages (accueil, évolution, top 10).
+- `scripts/prepare-data.ts` : transforme le CSV en JSON (`index.json` pour la recherche, un fichier par première lettre pour les séries, `top.json` pour le top 10 par année).
 - `src/normalize.ts` : recherche insensible aux accents et à la casse.
 - `src/data.ts` : chargement des JSON, avec cache.
 - `src/chart.ts` : graphique Chart.js.
-- `src/main.ts` : interface (saisie, suggestions, sélecteur de sexe, URL partageable `?p=LÉO&s=m`).
+- `src/evolution.ts` : page Évolution (saisie, suggestions, sélecteur de sexe, URL partageable).
+- `src/top.ts` : page Top 10 (choix de l'année, listes cliquables).
+- `src/ranking.ts` : calcul du top N avec gestion des égalités.
 
 Le CSV n'est jamais chargé par le navigateur : seuls les petits JSON de `public/data/` sont servis.

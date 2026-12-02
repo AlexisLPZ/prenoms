@@ -1,6 +1,7 @@
 import './style.css';
 import { NamesChart, type Sex } from './chart.ts';
 import { loadIndex, loadMeta, loadSeries, search, type IndexEntry, type Series } from './data.ts';
+import { displayName, fmt } from './format.ts';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -11,14 +12,8 @@ const stats = $<HTMLDListElement>('stats');
 const empty = $<HTMLParagraphElement>('empty');
 const sexButtons = [...document.querySelectorAll<HTMLButtonElement>('.sex button')];
 
-const fmt = new Intl.NumberFormat('fr-FR');
 const sexLabel: Record<Sex, string> = { t: 'Les deux', f: 'Féminin', m: 'Masculin' };
 const sexWord: Record<Sex, string> = { t: '', f: 'féminine ', m: 'masculine ' };
-
-/** « JEAN-PIERRE » → « Jean-Pierre », « ARC'HANTAEL » → « Arc'hantael ». */
-function displayName(name: string): string {
-  return name.toLocaleLowerCase('fr').replace(/(^|[-\s])(\p{L})/gu, (_, sep, c) => sep + c.toLocaleUpperCase('fr'));
-}
 
 const state: {
   index: IndexEntry[];
