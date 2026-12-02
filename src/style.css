@@ -254,3 +254,186 @@ footer {
 footer a {
   color: inherit;
 }
+
+/* Navigation */
+.crumbs {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.crumbs a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.crumbs a:hover {
+  text-decoration: underline;
+}
+
+/* Accueil */
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.home-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
+}
+
+.home-card:hover,
+.home-card:focus-visible {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.home-icon {
+  font-size: 1.75rem;
+}
+
+.home-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.home-text {
+  color: var(--muted);
+}
+
+/* Top 10 : choix de l'année */
+.year-picker {
+  display: grid;
+  grid-template-columns: 52px 1fr 52px;
+  gap: 8px;
+}
+
+.year-picker button,
+#year {
+  font: inherit;
+  min-height: 52px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.year-picker button {
+  cursor: pointer;
+}
+
+.year-picker button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+#year {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+#year::-webkit-inner-spin-button,
+#year::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+#year:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* Top 10 : listes */
+.tops {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.top-card[data-sex='f'] {
+  --c: var(--c-f);
+}
+.top-card[data-sex='m'] {
+  --c: var(--c-m);
+}
+
+.top-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  color: var(--c);
+}
+
+.top-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.top-list a {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2ch 1fr auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  color: var(--text);
+  text-decoration: none;
+  isolation: isolate;
+}
+
+/* Barre proportionnelle au nombre de naissances */
+.top-list a::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--w);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--c) 16%, transparent);
+  z-index: -1;
+}
+
+.top-list a:hover,
+.top-list a:focus-visible {
+  outline: 1px solid var(--c);
+}
+
+.top-list .rank {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.top-list .name {
+  font-weight: 600;
+}
+
+.top-list .count {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty-inline {
+  color: var(--muted);
+  text-align: center;
+}

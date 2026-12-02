@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Les 10 prénoms les plus donnés en France pour une année (données INSEE)." />
+    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16171a" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏆</text></svg>" />
+    <title>Top 10 par année · Prénoms en France</title>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <nav class="crumbs"><a href="../">← Prénoms en France</a> · <a href="../evolution/">Évolution d'un prénom</a></nav>
+        <h1>Top 10 par année</h1>
+        <p class="sub">Les prénoms les plus donnés en France, pour l'année choisie.</p>
+      </header>
+
+      <div class="year-picker">
+        <button type="button" id="prev" aria-label="Année précédente">◀</button>
+        <label for="year" class="visually-hidden">Année</label>
+        <input id="year" type="number" inputmode="numeric" min="1900" max="2025" step="1" />
+        <button type="button" id="next" aria-label="Année suivante">▶</button>
+      </div>
+
+      <div class="tops" aria-live="polite">
+        <section class="card top-card" data-sex="f">
+          <h2>Féminin</h2>
+          <ol id="top-f" class="top-list"></ol>
+        </section>
+        <section class="card top-card" data-sex="m">
+          <h2>Masculin</h2>
+          <ol id="top-m" class="top-list"></ol>
+        </section>
+      </div>
+      <p class="empty-inline" id="error" hidden></p>
+
+      <footer>
+        <p>
+          Source : <a href="https://www.insee.fr/fr/statistiques/8595130">INSEE, fichier des prénoms</a>.
+          Effectifs arrondis à 5. Touche un prénom pour voir son évolution.
+        </p>
+      </footer>
+    </main>
+    <script type="module" src="/src/top.ts"></script>
+  </body>
+</html>

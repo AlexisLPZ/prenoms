@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Nombre de naissances par prénom en France depuis 1900 (données INSEE)." />
+    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16171a" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>" />
+    <title>Évolution d'un prénom · Prénoms en France</title>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <nav class="crumbs"><a href="../">← Prénoms en France</a> · <a href="../top/">Top 10 par année</a></nav>
+        <h1>Évolution d'un prénom</h1>
+        <p class="sub" id="subtitle">Naissances par année, depuis 1900</p>
+      </header>
+
+      <div class="combo" id="combo">
+        <label for="q" class="visually-hidden">Prénom</label>
+        <input
+          id="q"
+          type="search"
+          placeholder="Tape un prénom…"
+          autocomplete="off"
+          autocapitalize="words"
+          spellcheck="false"
+          role="combobox"
+          aria-expanded="false"
+          aria-controls="suggestions"
+          aria-autocomplete="list"
+        />
+        <ul id="suggestions" role="listbox" hidden></ul>
+      </div>
+
+      <div class="sex" role="radiogroup" aria-label="Sexe">
+        <button type="button" role="radio" data-sex="t" aria-checked="true">Les deux</button>
+        <button type="button" role="radio" data-sex="f" aria-checked="false">Féminin</button>
+        <button type="button" role="radio" data-sex="m" aria-checked="false">Masculin</button>
+      </div>
+
+      <section class="card" aria-live="polite">
+        <h2 id="title" class="title"></h2>
+        <dl class="stats" id="stats" hidden>
+          <div><dt>Total</dt><dd id="s-total"></dd></div>
+          <div><dt>Pic</dt><dd id="s-peak"></dd></div>
+          <div><dt>Dernière année</dt><dd id="s-last"></dd></div>
+        </dl>
+        <div class="chart-wrap">
+          <canvas id="chart" aria-label="Graphique des naissances par année" role="img"></canvas>
+          <p class="empty" id="empty">Tape un prénom pour voir son évolution.</p>
+        </div>
+      </section>
+
+      <footer>
+        <p>
+          Source : <a href="https://www.insee.fr/fr/statistiques/8595130">INSEE, fichier des prénoms</a>.
+          Effectifs arrondis à 5 ; une année à 0 signifie moins de naissances que le seuil de diffusion.
+        </p>
+      </footer>
+    </main>
+    <script type="module" src="/src/evolution.ts"></script>
+  </body>
+</html>

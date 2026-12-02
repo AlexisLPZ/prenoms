@@ -107,3 +107,18 @@ Taille visée : moins de 1 Mo par fichier de lettre une fois compressé en gzip,
 - Les **orthographes restent séparées** : on choisit une variante dans l'autocomplétion.
 - Le **CSV est commité**, mais le navigateur ne charge que les petits JSON.
 - **TypeScript partout**, y compris pour le script de préparation.
+
+## 9. Version 2 : accueil et top 10 par année
+
+| Page | URL | Contenu |
+|---|---|---|
+| Accueil | `/prenoms/` | Deux cartes cliquables vers les pages ci-dessous |
+| Évolution d'un prénom | `/prenoms/evolution/?p=LÉO&s=m` | La page d'origine, inchangée |
+| Top 10 par année | `/prenoms/top/?a=1985` | Les 10 prénoms les plus donnés, Féminin et Masculin |
+
+- **Les données** : le script produit aussi `public/data/top.json`, le top 10 par année et par sexe (environ 11 Ko gzippé).
+- **La saisie de l'année** : un champ numérique de 1900 à 2025 avec des boutons ◀ ▶. L'année par défaut est la dernière disponible.
+- **L'affichage** : deux colonnes (empilées sur téléphone) avec le rang, le prénom, le nombre de naissances et une barre proportionnelle.
+- **Le lien entre les pages** : un clic sur un prénom ouvre sa courbe d'évolution, avec le sexe correspondant déjà sélectionné.
+- **Les égalités** : à nombre égal, les prénoms sont classés par ordre alphabétique et ont le même rang. On coupe à 10.
+- **Les anciens liens** : `/prenoms/?p=…` redirige vers `/prenoms/evolution/?p=…`.

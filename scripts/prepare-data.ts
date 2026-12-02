@@ -7,6 +7,7 @@
  *  - index.json        : [[prénom, total], ...] trié par total décroissant
  *  - <lettre>.json     : { "LÉO": { "m": [...], "f": [...] }, ... } — une valeur par année
  *  - meta.json         : { "firstYear": 1900, "lastYear": 2025 }
+ *  - top.json          : { "1900": { "f": [[prénom, nombre], ...], "m": [...] }, ... } — top 10 par année
  */
 import { createReadStream } from 'node:fs';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
@@ -14,6 +15,7 @@ import { gzipSync } from 'node:zlib';
 import { createInterface } from 'node:readline';
 import { join } from 'node:path';
 import { bucketOf, normalize } from '../src/normalize.ts';
+import { topN } from '../src/ranking.ts';
 
 const csvPath = process.argv[2] ?? 'prenoms-2025-nat.csv';
 const outDir = 'public/data';
@@ -88,6 +90,16 @@ async function main() {
 
   await write('meta.json', { firstYear, lastYear });
   await write('index.json', index);
+
+  const top: Record<string, Record<'f' | 'm', [string, number][]>> = {};
+  for (let i = 0; i < span; i++) {
+    const at = (sex: 'm' | 'f') =>
+      topN([...series].map(([name, e]): [string, number] => [name, e[sex]?.[i] ?? 0])).map(
+        (r): [string, number] => [r.name, r.count],
+      );
+    top[firstYear + i] = { f: at('f'), m: at('m') };
+  }
+  await write('top.json', top);
   for (const [b, data] of [...buckets].sort()) await write(`${b}.json`, data);
 
   const kb = (n: number) => `${(n / 1024).toFixed(0)} Ko`;
