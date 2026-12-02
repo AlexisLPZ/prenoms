@@ -45,3 +45,7 @@ export async function loadSeries(name: string): Promise<Series | undefined> {
   }
   return (await p)[name];
 }
+
+export type TopByYear = Record<string, { f: [string, number][]; m: [string, number][] }>;
+
+export const loadTop = () => getJson<TopByYear>('top.json');
