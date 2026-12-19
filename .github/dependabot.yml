@@ -1,0 +1,32 @@
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Paris
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "CHORE"
+    groups:
+      # Regroupe les mises à jour mineures et correctives en une seule PR
+      npm-mineures:
+        update-types: [minor, patch]
+    ignore:
+      # Les types Node suivent la version de Node utilisée en CI (22)
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Paris
+    commit-message:
+      prefix: "CHORE"
+    groups:
+      actions:
+        patterns: ["*"]
